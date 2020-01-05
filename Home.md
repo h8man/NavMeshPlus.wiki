@@ -2,8 +2,7 @@
 
 
 
-## NAVMESH
-## PLUS
+### NAVMESH PLUS
 # HOW TO
 
 ###### by h8man
@@ -27,12 +26,12 @@ Paint your ground in any mean. For example by solid "green" brush. Change "Activ
 
 ## NAV MESH PLUS
 Download NavMeshPlus and copy NavMeshComponents into your asset folder. Now add EmptyObject in the root, rotate (-90;0;0), call it "NavMesh", add NavMeshSurface2d component to it. Open grid, select "Walls", add NavMeshModifier component. Select "NavMesh", in inspector hit "Bake".
- [images/NavMesh-01.png]]
- [images/NavMesh-02.png]]
+ [[images/NavMesh-01.png]]
+ [[images/NavMesh-02.png]]
 As you see all area is walkable. Lets override it, in NavMeshModifier component  select Override Area - Not Walkable and hit bake. Areas will be carved out
- [images/NavMesh-03.png]]
+ [[images/NavMesh-03.png]]
 Now add NavMeshModifier Component to "Pond" Tilemap, override area with your area type, and bake again. Now pound is also carved out form mesh.
- [images/NavMesh-04.png]]
+ [[images/NavMesh-04.png]]
 
 Add NavMeshAgents and details, be aware that agent tend to rotate game object, that can be undesirable, so you should fix its rotation:
 ```C#
@@ -43,24 +42,24 @@ Add NavMeshAgents and details, be aware that agent tend to rotate game object, t
 	}
 ```
 Add this on Start for every of agents, and you ready to chase with obstacle avoidance
- [images/NavMesh-05.png]]
+ [[images/NavMesh-05.png]]
 
-OTHER GRIDS
+## OTHER GRIDS
 Some games want to use hexagonal or isometric grid, or even diamond grid. NamMeshPlus can be done in other types of grid as well. But only if spites has a shape of a grid.
- 
+ [[images/Grid-01.png]]
 
 But in some cases sprite can be differ from grid and we want clean navigation though tile. To do that we override all tiles with a grid. First we need to have a mesh that has a form of a tile. Import mesh for hexagon tile (use blender or any other 3D software):
- 
+ [[images/Grid-02.png]]
 Add your hexagon to the scene and rotate it to face, and scale down to cell size:
- 
+ [[images/Grid-03.png]]
 
 Check "Override By Grid" and all tiles will have a shape of used prefab. Even if this option disabled, all sprites wihtout proper mesh will be substituted with used one. 
- 
+ [[images/Grid-04.png]]
 
 If we remove prefab and leave override option, all tiles will be considered as squares
- 
+ [[images/Grid-05.png]]
 
-BAKING MAZE
+# BAKING MAZE
 Other common task is not to carveout obstacles, but to navigate trough maze, where we can folow only strict path. To do that Bake with Default Area - Not Walkable, and NamMeshModifier - Walkable, and you will get this:
  
 Any sprite in the Grid object with NavMeshMdifier will be added into bake process (sprite sgould have mesh). You can build bridges or baricades. Those object added into NavMesh as static data.
