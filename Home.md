@@ -2,13 +2,11 @@
 
 
 
-NAVMESH
-PLUS
-HOW TO
+## NAVMESH
+## PLUS
+# HOW TO
 
-by h8man
-
-
+###### by h8man
 
 
 
@@ -18,30 +16,34 @@ by h8man
 
 
 
-INTRO
+
+
+## INTRO
 This short tutorial will show you how to utilize most basic scenarios with NavMeshPlus.
 To begin with, lanch Unity and crate new project from 2D Template. Add Tilemap to the scene, add three of them and call Ground, Walls and Pond. Import sprites that will be used as palette. For example 3 solid colored sprites. Create new palette and drag your imported sprites
  [[images/Intro-01.png]]
 Paint your ground in any mean. For example by solid "green" brush. Change "Active Tile Map" in palette to "Walls", paint some obstacles, than select "Pond" and draw body of water.
  [[images/Intro-02.png]]
 
-NAV MESH PLUS
+## NAV MESH PLUS
 Download NavMeshPlus and copy NavMeshComponents into your asset folder. Now add EmptyObject in the root, rotate (-90;0;0), call it "NavMesh", add NavMeshSurface2d component to it. Open grid, select "Walls", add NavMeshModifier component. Select "NavMesh", in inspector hit "Bake".
- 
- 
+ [images/NavMesh-01.png]]
+ [images/NavMesh-02.png]]
 As you see all area is walkable. Lets override it, in NavMeshModifier component  select Override Area - Not Walkable and hit bake. Areas will be carved out
- 
+ [images/NavMesh-03.png]]
 Now add NavMeshModifier Component to "Pond" Tilemap, override area with your area type, and bake again. Now pound is also carved out form mesh.
- 
+ [images/NavMesh-04.png]]
 
 Add NavMeshAgents and details, be aware that agent tend to rotate game object, that can be undesirable, so you should fix its rotation:
+```C#
 	void Start()	{
 		var agent = GetComponent<NavMeshAgent>();
 		agent.updateRotation = false;
 		agent.updateUpAxis = false;
 	}
+```
 Add this on Start for every of agents, and you ready to chase with obstacle avoidance
- 
+ [images/NavMesh-05.png]]
 
 OTHER GRIDS
 Some games want to use hexagonal or isometric grid, or even diamond grid. NamMeshPlus can be done in other types of grid as well. But only if spites has a shape of a grid.
