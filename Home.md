@@ -59,13 +59,13 @@ Check "Override By Grid" and all tiles will have a shape of used prefab. Even if
 If we remove prefab and leave override option, all tiles will be considered as squares
  [[images/Grid-05.png]]
 
-# BAKING MAZE
+## BAKING MAZE
 Other common task is not to carveout obstacles, but to navigate trough maze, where we can folow only strict path. To do that Bake with Default Area - Not Walkable, and NamMeshModifier - Walkable, and you will get this:
- 
+ [[images/Maze-01.png]]
 Any sprite in the Grid object with NavMeshMdifier will be added into bake process (sprite sgould have mesh). You can build bridges or baricades. Those object added into NavMesh as static data.
- 
+ [[images/Maze-02.png]]
 Enjoy "fully featured" 2D run and chase game "RedHotSweetPeper"
- 
+ [[images/End-01.png]]
 
 THE END
 References:
