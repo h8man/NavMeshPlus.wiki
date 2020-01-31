@@ -66,6 +66,20 @@ Once this is added to the `Start` method for all of your agents, you are ready f
 
  [[images/NavMesh-05.png]]
 
+## USED GEOMETRY
+
+With new API introduced in Unity 2019.3 there is an ablitiy to choose geometry source. By default NavMeshSurface2d uses sprite Mesh to buld its navigation surface, so surface will stick to sprite "outline".
+But if you change "Use Geometry" option from "Render Meshes" to "Phisics Colliders", `NavMeshSurface2d` would build its surface form 2D colliders.
+Lets create new `PoundCollider` inside `Grid` object. Add `Polygon Collider 2d` and `NavMeshModifier` to it, override its area to "Pound". Now click "Edit Collider" to make desired pound's shape.
+
+ [[images/Geometry-01.png]]
+
+Select `NavMesh` object and change "Use Geometry" option from "Render Meshes" to "Phisics Colliders", click "Bake" and new Mesh will appear.
+
+ [[images/Geometry-02.png]]
+
+`Walls` stay the same, becase `Walls` object had composite collider with exact same box shape as sprite mesh. But pound now shaped not from tilemap sprites, but from `Plygon Collider 2D`.
+
 ## OTHER GRIDS
 Some games want to use hexagonal, isometric, or diamond-shaped grids. NavMeshPlus can be done in other types of grid as well as long as the spites share the shape of your grid.
 
