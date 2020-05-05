@@ -91,14 +91,10 @@ Any sprite within the `Grid` object with a `Nav Mesh Modifier 2d` will be added 
 
  [[images/Maze-02.png]]
 
-Try out a fully-featured 2D "run-and-chase" game I made to demo NavMesh2d: [https://github.com/h8man/RedHotSweetPepper]("RedHotSweetPepper").
-
- [[images/End-01.png]]
-
-##NON-TILED
+## NON-TILED
 `NavMeshSurface2d` can bake objects that are not a part of `Tilemap`, or even if there is not `Tilemap`. To do that place all `GameObject`s with `NavMeshModifier` that define your layout under object with `NavMeshSurface2d`, and select appropriate option `Collect Objects` - `Children`
  
- [[images/Grid-01.png]]
+ [[images/NonTile-01.png]]
 
 ## OTHER GRIDS
 Some games want to use hexagonal, isometric, or diamond-shaped grids. NavMeshPlus can be done in other types of grid as well as long as the spites share the shape of your grid.
@@ -123,6 +119,10 @@ If we remove the prefab and leave the override option, all tiles will be conside
  [[images/Grid-05.png]]
 
 ## THE END
+Try out a fully-featured 2D "run-and-chase" game I made to demo NavMesh2d: [https://github.com/h8man/RedHotSweetPepper]("RedHotSweetPepper").
+
+ [[images/End-01.png]]
+
 References:
 1. NavMeshSurface - https://docs.unity3d.com/Manual/class-NavMeshSurface.html
 2. NavMeshSurface2d - https://github.com/h8man/NavMeshPlus
