@@ -80,6 +80,26 @@ Select `NavMesh` object and change "Use Geometry" option from "Render Meshes" to
 
 `Walls` stay the same, becase `Walls` object had composite collider with exact same box shape as sprite mesh. But pound now shaped not from tilemap sprites, but from `Plygon Collider 2D`.
 
+## BAKING A MAZE
+Another common task is not to carve out obstacles, but to navigate through a maze, wherein our agents can only follow a strict path.
+
+To do that, Bake your `NavMesh` with "Default Area" selected to "Not Walkable", and the `Nav Mesh Modifier` component set to be "Walkable", and you will get this:
+
+ [[images/Maze-01.png]]
+
+Any sprite within the `Grid` object with a `Nav Mesh Modifier 2d` will be added into Bake process. (Sprite must have a mesh). You can build bridges or barricades, and these objects will be added into your `NavMesh` as static data.
+
+ [[images/Maze-02.png]]
+
+Try out a fully-featured 2D "run-and-chase" game I made to demo NavMesh2d: [https://github.com/h8man/RedHotSweetPepper]("RedHotSweetPepper").
+
+ [[images/End-01.png]]
+
+##NON-TILED
+`NavMeshSurface2d` can bake objects that are not a part of `Tilemap`, or even if there is not `Tilemap`. To do that place all `GameObject`s with `NavMeshModifier` that define your layout under object with `NavMeshSurface2d`, and select appropriate option `Collect Objects` - `Children`
+ 
+ [[images/Grid-01.png]]
+
 ## OTHER GRIDS
 Some games want to use hexagonal, isometric, or diamond-shaped grids. NavMeshPlus can be done in other types of grid as well as long as the spites share the shape of your grid.
 
@@ -101,21 +121,6 @@ In the `Nav Mesh Surface 2d` component, check "Override By Grid" and all tiles w
 
 If we remove the prefab and leave the override option, all tiles will be considered as squares.
  [[images/Grid-05.png]]
-
-## BAKING A MAZE
-Another common task is not to carve out obstacles, but to navigate through a maze, wherein our agents can only follow a strict path.
-
-To do that, Bake your `NavMesh` with "Default Area" selected to "Not Walkable", and the `Nav Mesh Modifier` component set to be "Walkable", and you will get this:
-
- [[images/Maze-01.png]]
-
-Any sprite within the `Grid` object with a `Nav Mesh Modifier 2d` will be added into Bake process. (Sprite must have a mesh). You can build bridges or barricades, and these objects will be added into your `NavMesh` as static data.
-
- [[images/Maze-02.png]]
-
-Try out a fully-featured 2D "run-and-chase" game I made to demo NavMesh2d: [https://github.com/h8man/RedHotSweetPepper]("RedHotSweetPepper").
-
- [[images/End-01.png]]
 
 ## THE END
 References:
