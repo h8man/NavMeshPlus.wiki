@@ -32,9 +32,9 @@ With your `NavMesh` object selected, in the Inspector click `Add Component` and 
 
 Now select your `Walls` Tilemap GameObject (from within the `Grid` GameObject), and similarly, `Add Component` here, too. Choose a `Nav Mesh Modifier` component.
 
-Go back to your `NavMesh` and, within the `Nav Mesh Surface 2d` component section of the inspector, hit "Bake".
-
  [[images/NavMesh-01.png]]
+
+Go back to your `NavMesh` and, within the `Nav Mesh Surface 2d` component section of the inspector, hit "Bake".
 
  [[images/NavMesh-02.png]]
 
@@ -103,20 +103,16 @@ Some games want to use hexagonal, isometric, or diamond-shaped grids. NavMeshPlu
 
 But in some cases, the sprite can differ from your grid shape, but we still want clean navigation though the tilemap.
 
-To do that, we override all tiles with a grid. First we need to have a mesh that has the form of a tile. For this hexagonal tile example, we'll import a mesh shaped like a hexagon. (Use Blender or any other 3D software):
-
  [[images/Grid-02.png]]
 
-Add your hexagon to the scene and rotate it to face the camera, and scale it down to match the size of your cells:
+To do that, we will override all tiles within a grid. First we need to have a mesh that has the form of a tile. For this hexagonal tile example, we'll import a mesh shaped like a hexagon. (Use Blender or any other 3D software)
+Add your hexagon to the scene and rotate it to face the camera, and scale it down to match the size of your cells.
+In the `Nav Mesh Surface 2d` component, check "Override By Grid" and all tiles will have a shape of used prefab. Even if this option disabled, all sprites without a proper mesh will be substituted with used one. 
 
  [[images/Grid-03.png]]
 
-In the `Nav Mesh Surface 2d` component, check "Override By Grid" and all tiles will have a shape of used prefab. Even if this option disabled, all sprites without a proper mesh will be substituted with used one. 
-
- [[images/Grid-04.png]]
-
 If we remove the prefab and leave the override option, all tiles will be considered as squares.
- [[images/Grid-05.png]]
+ [[images/Grid-04.png]]
 
 ## THE END
 Try out a fully-featured 2D "run-and-chase" game I made to demo NavMesh2d: [https://github.com/h8man/RedHotSweetPepper]("RedHotSweetPepper").
