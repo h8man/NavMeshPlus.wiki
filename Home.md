@@ -5,7 +5,7 @@ NavMesh building components provide you with ability to create navigation meshes
 ## HOW-TO  [[here]](https://github.com/h8man/NavMeshPlus/wiki/HOW-TO)
 * Intro         [[here]](https://github.com/h8man/NavMeshPlus/wiki/HOW-TO#intro)
 * NavMesh Plus  [[here]](https://github.com/h8man/NavMeshPlus/wiki/HOW-TO#nav-mesh-plus)
-* Used Geometry [[here]](https://github.com/h8man/NavMeshPlus/wiki/HOW-TO#used-geometry)
+* Use Geometry [[here]](https://github.com/h8man/NavMeshPlus/wiki/HOW-TO#use-geometry)
 * Baking a Maze [[here]](https://github.com/h8man/NavMeshPlus/wiki/HOW-TO#baking-a-maze)
 * Non-Tiled     [[here]](https://github.com/h8man/NavMeshPlus/wiki/HOW-TO#non-tiled)
 * Other Grids   [[here]](https://github.com/h8man/NavMeshPlus/wiki/HOW-TO#other-grids)
