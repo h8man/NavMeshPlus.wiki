@@ -66,15 +66,15 @@ Once this is added to the `Start` method for all of your agents, you are ready f
 
  [[images/NavMesh-05.png]]
 
-## USED GEOMETRY
+## USE GEOMETRY
 
-With new API introduced in Unity 2019.3 there is an ablitiy to choose which geometry source to use. By default `Render Meshes` - `NavMeshSurface2d` use sprite's Mesh to buld its navigation surface, so surface will stick to sprite "outline".
-There is an option `Physics Colliders` to build navmesh surface form 2D colliders, to do that change "Use Geometry" option from "Render Meshes" to "Phisics Colliders". It is important that `NavMeshSurface2d` is parent for all colliders if this option ebabled.
+With new API introduced in Unity 2019.3 there is an ablitiy to choose which geometry source to use. By default `Render Meshes` - `NavMeshSurface2d` use sprite's Mesh to build its navigation surface, so surface will stick to sprite "outline".
+There is an option `Physics Colliders` to build navmesh surface form 2D colliders, to do that change "Use Geometry" option from "Render Meshes" to "Physics Colliders". *Important note:* `NavMeshSurface2d` should be a parent for all colliders if this option enabled.
 Lets create new `PoundCollider` inside `Grid` object. Add `Polygon Collider 2d` and `NavMeshModifier` to it, override its area to "Pound". Now click "Edit Collider" to make desired pound's shape.
 
  [[images/Geometry-01.png]]
 
-Select `NavMesh` object and change "Use Geometry" option from "Render Meshes" to "Phisics Colliders", click "Bake" and new Mesh will appear.
+Select `NavMesh` object and change "Use Geometry" option from "Render Meshes" to "Physics Colliders", click "Bake" and new Mesh will appear.
 
  [[images/Geometry-02.png]]
 
