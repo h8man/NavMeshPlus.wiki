@@ -97,7 +97,9 @@ Any sprite within the `Grid` object with a `Nav Mesh Modifier 2d` will be added 
  [[images/Maze-02.png]]
 
 ## NON-TILED
-`NavMeshSurface2d` can bake objects that are not a part of `Tilemap`, or even if there is no `Tilemap`. To do that place all `GameObject`s with `NavMeshModifier` that define your layout under object with `NavMeshSurface2d`, and select appropriate option `Collect Objects` - `Children`
+`NavMeshSurface2d` can bake objects that are not a part of `Tilemap`, or even if there is no `Tilemap`. To do that place all `GameObject`s with `NavMeshModifier` that define your layout as child object to `NavMeshSurface2d`, and select appropriate option `Collect Objects` - `Children`
+
+_*Important note:* Currently there is no way to define world bound except to introduce explicit world bound `GameObject` with `NavMeshModifier`_
  
  [[images/NonTile-01.png]]
 
