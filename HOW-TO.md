@@ -73,7 +73,9 @@ There is an option `Physics Colliders` to build navmesh surface form 2D collider
 
 *Important note:* `NavMeshSurface2d` should be a parent for all colliders if this option enabled. See NON-TILED below
 
-*Important note:* Collider's bounds not getting updated to match the transform until LateUpdate() is called. Force the update by calling Physics2D.SyncTransforms() before calling BuildNavMesh() programically.
+*Important note:* Collider's bounds not getting updated to match the transform until 'LateUpdate()' is called. Force the update by calling Physics2D.SyncTransforms() before calling 'BuildNavMesh()' programically.
+
+*Important note:* Physics updated only in fixed update, that is running in different time period. So its is not possible to generate physics in Awake/Start and call 'BuildNavMesh()' before 'LateUpdate()' to bake new geometry.
 
 Lets create new `PoundCollider` inside `Grid` object. Add `Polygon Collider 2d` and `NavMeshModifier` to it, override its area to "Pound". Now click "Edit Collider" to make desired pound's shape.
 
