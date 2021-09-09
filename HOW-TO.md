@@ -3,15 +3,11 @@
 ###### by h8man
 
 ## INTRO
-This short tutorial will focus on achieving the most basic functionality with `NavMeshPlus`.
+This short tutorial will focus on achieving the most basic functionality with `NavMeshPlus`. 
 
-To begin with, Create a new project from Unity's "2D Template".
+To begin with, Create a new project from Unity's "2D Template". Add a `Tilemap` GameObject to your scene (By right-clicking your Scene hierarchy and choosing the `2D Object` folder, and then `Tilemap` within). The first one you create should simultaneously create a `Grid` GameObject in the root of your scene and nest your new `Tilemap` underneath it. Add two more `Tilemap`s (for a total of 3) and and name them "Ground", "Walls" and "Pond". 
 
-Add a `Tilemap` GameObject to your scene (By right-clicking your Scene hierarchy and choosing the `2D Object` folder, and then `Tilemap` within). The first one you create should simultaneously create a `Grid` GameObject in the root of your scene and nest your new `Tilemap` underneath it. Add two more `Tilemap`s (for a total of 3) and and name them "Ground", "Walls" and "Pond". 
-
-Import sprites that will be used as a palette. For example, you could just use 3 solid sold-colored sprites: a green color for ground, a black for walls, and blue for the pond. It's up to you.
-
-Create a new palette and drag in your imported sprites.
+Import sprites that will be used as a palette. For example, you could just use 3 solid sold-colored sprites: a green color for ground, a black for walls, and blue for the pond. Create a new palette and drag in your imported sprites.
 
 [[images/Intro-01.png]]
 
@@ -22,15 +18,9 @@ Next, change `Active Tile Map` in your palette to "Walls". Paint some obstacles.
  [[images/Intro-02.png]]
 
 ## NAV MESH PLUS
-Download NavMeshPlus and copy NavMeshComponents into your Assets folder.
+Download NavMeshPlus and copy NavMeshComponents into your Assets folder. Now, in your scene, right click and choose `Create Empty` to add an empty GameObject into the root of your scene. Name your new empty GameObject, name it "NavMesh", and rotate it `-90, 0, 0`.
 
-Now, in your scene, right click and choose `Create Empty` to add an empty GameObject into the root of your scene.
-
-Name your new empty GameObject, name it "NavMesh", and rotate it `-90, 0, 0`.
-
-With your "NavMesh" object selected, in the Inspector click `Add Component` and choose `Nav Mesh Surface 2d`.
-
-Now select your "Walls" Tilemap GameObject (from within the `Grid` GameObject), and similarly, `Add Component` here, too. Choose a `Nav Mesh Modifier` component.
+With your "NavMesh" object selected, in the Inspector click `Add Component` and choose `Nav Mesh Surface 2d`. Now select your "Walls" Tilemap GameObject (from within the `Grid` GameObject), and similarly, `Add Component` here, too. Choose a `Nav Mesh Modifier` component.
 
  [[images/NavMesh-01.png]]
 
@@ -38,17 +28,13 @@ Go back to your `NavMesh` and, within the `Nav Mesh Surface 2d` component sectio
 
  [[images/NavMesh-02.png]]
 
-As you may be able to see, clicking `Bake` caused the whole scene to be highlighted. Hence, the entire area is considered "walkable" at this point. Let's override it.
+As you may be able to see, clicking `Bake` caused the whole scene to be highlighted. Hence, the entire area is considered "walkable" at this point.
 
-In the `Nav Mesh Modifier` component -- remember, that's on your "Walls" -- check `Override Area` and in the `Area Type` field, choose `Not Walkable`.
-
-Now hit `Bake` again (within the "NavMesh" object). You should see that the Walls you painted have been carved out of the highlighted areas. They are no longer considered "walkable".
+Let's override it. In the `Nav Mesh Modifier` component -- remember, that's on your "Walls" -- check `Override Area` and in the `Area Type` field, choose `Not Walkable`. Now hit `Bake` again (within the "NavMesh" object). You should see that the Walls you painted have been carved out of the highlighted areas. They are no longer considered "walkable".
 
  [[images/NavMesh-03.png]]
 
-Now add a `Nav Mesh Modifier` Component to your "Pond" Tilemap. Override area like you did with Walls, and choose "Pond" for `Area Type`.
-
-Bake again, and see that the "Pond" is also carved out from your nav mesh.
+Now add a `Nav Mesh Modifier` Component to your "Pond" Tilemap. Override area like you did with Walls, and choose "Pond" for `Area Type`. Bake again, and see that the "Pond" is also carved out from your nav mesh.
 
  [[images/NavMesh-04.png]]
 
@@ -88,9 +74,7 @@ Select "NavMesh" object and change `Use Geometry` option from `Render Meshes` to
 "Walls" stay the same, because object had composite collider with exact same box shape as sprite mesh. But "Pound" now shaped not from tilemap sprites, but from `Polygon Collider 2D`.
 
 ## BAKING A MAZE
-Another common task is not to carve out obstacles, but to navigate through a maze, where our agents can only follow a strict path.
-
-To do that, Bake your `NavMesh` with `Default Area` selected to `Not Walkable`, and the `Nav Mesh Modifier` component set to be `Walkable`, and you will get this:
+Another common task is not to carve out obstacles, but to navigate through a maze, where our agents can only follow a strict path. To do that, Bake your `NavMesh` with `Default Area` selected to `Not Walkable`, and the `Nav Mesh Modifier` component set to be `Walkable`, and you will get this:
 
  [[images/Maze-01.png]]
 
@@ -106,25 +90,29 @@ _*Important note:* Currently there is no way to define world bound except to int
  [[images/NonTile-01.png]]
 
 ## OTHER GRIDS
-Some games want to use hexagonal, isometric, or diamond-shaped grids. NavMeshPlus can be done in other types of grid as well as long as the spites share the shape of your grid.
+Some games want to use hexagonal, isometric, or diamond-shaped grids. NavMeshPlus supports baking other types of grid as well, as long as spites share the shape as your grid.
 
  [[images/Grid-01.png]]
 
-But in some cases, the sprite can differ from your grid shape, but we still want clean navigation though the tilemap.
+## OVERRIDE BY
+
+In some cases the sprite can differ from your grid shape, it may have excessive outline where we want clean navigation though the tilemap or sprites in hundred different shapes where it tedious to edit each outline. For that case we can override sprite meshes altogether.
 
  [[images/Grid-02.png]]
 
-To do that, we will override all tiles within a grid. First we need to have a mesh that has the form of a tile. For this hexagonal tile example, we'll import a mesh shaped like a hexagon. (Use Blender or any other 3D software)
-Add your hexagon to the scene and rotate it to face the camera, and scale it down to match the size of your cells.
-In the `Nav Mesh Surface 2d` component, check "Override By Grid" and all tiles will have a shape of used prefab. Even if this option disabled, all sprites without a proper mesh will be substituted with used one. 
+We have option to override all tiles within a grid with a prefab. First we need to have a mesh that has the form of a tile. For this hexagonal tile example, we'll import a mesh shaped like a hexagon. (Use Blender or any other 3D software)
+
+Add your hexagon to the scene, rotate it to face the camera and scale it down to match the size of your cells.
+In the `Nav Mesh Surface 2d` component, check `Override By Grid` and all tiles will have a shape of used prefab. Even if this option disabled, all sprites without a proper mesh will be substituted with this one. 
 
  [[images/Grid-03.png]]
 
 If we remove the prefab and leave the override option, all tiles will be considered as squares.
+
  [[images/Grid-04.png]]
 
 ## THE END
-Try out a fully-featured 2D "run-and-chase" game I made to demo NavMesh2d: [https://github.com/h8man/RedHotSweetPepper]("RedHotSweetPepper").
+Try out a fully-featured 2D "run-and-chase" game I made to demo NavMesh2d: [[RedHotSweetPepper]](https://github.com/h8man/RedHotSweetPepper).
 
  [[images/End-01.png]]
 
