@@ -109,8 +109,6 @@ In the `Nav Mesh Surface 2d` component, check `Override By Grid` and all tiles w
 
 If we remove the prefab and leave the override option, all tiles will be considered as squares.
 
- [[images/Grid-04.png]]
-
 ## THE END
 Try out a fully-featured 2D "run-and-chase" game I made to demo NavMesh2d: [[RedHotSweetPepper]](https://github.com/h8man/RedHotSweetPepper).
 
