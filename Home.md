@@ -9,6 +9,7 @@ NavMesh building components provide you with ability to create navigation meshes
 * Baking a Maze [[here]](https://github.com/h8man/NavMeshPlus/wiki/HOW-TO#baking-a-maze)
 * Non-Tiled     [[here]](https://github.com/h8man/NavMeshPlus/wiki/HOW-TO#non-tiled)
 * Other Grids   [[here]](https://github.com/h8man/NavMeshPlus/wiki/HOW-TO#other-grids)
+* Override By   [[here]](https://github.com/h8man/NavMeshPlus/wiki/HOW-TO#override-by)
 ## README
 * Setup   [[here]](https://github.com/h8man/NavMeshPlus#setup)
 * Concept [[here]](https://github.com/h8man/NavMeshPlus#2d-navmesh)
