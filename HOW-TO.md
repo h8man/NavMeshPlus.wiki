@@ -17,7 +17,7 @@ Next, change `Active Tile Map` in your palette to "Walls". Paint some obstacles.
 
  [[images/Intro-02.png]]
 
-## NAV MESH PLUS
+## NAV MESH BASICS
 Download NavMeshPlus and copy NavMeshComponents into your Assets folder. Now, in your scene, right click and choose `Create Empty` to add an empty GameObject into the root of your scene. Name your new empty GameObject, name it "NavMesh", and rotate it `-90, 0, 0`.
 
 With your "NavMesh" object selected, in the Inspector click `Add Component` and choose `Nav Mesh Surface 2d`. Now select your "Walls" Tilemap GameObject (from within the `Grid` GameObject), and similarly, `Add Component` here, too. Choose a `Nav Mesh Modifier` component.
@@ -58,10 +58,6 @@ With new API introduced in Unity 2019.3 there is an ability to choose which geom
 The other option available is `Physics Colliders`, this option allows navmesh to build surface form 2D colliders polygons. To do that place all 2D colliders with `NavMeshModifier` added into navmesh GameObject as child, change `Use Geometry` option from `Render Meshes` to `Physics Colliders` and hit bake.
 
 _*Important note:* `NavMeshSurface2d` should be a parent for all colliders if this option enabled. See NON-TILED below_
-
-_*Important note:* Collider's bounds not getting updated to match the transform until 'LateUpdate()' is called. Force the update by calling Physics2D.SyncTransforms() before calling 'BuildNavMesh()' if you baking navmesh at runtime._
-
-_*Important note:* Physics updated only in fixed update, that is running in different time period than regular update. So its is not possible to generate physics in Awake/Start and call 'BuildNavMesh()' before 'LateUpdate()' to bake new geometry in runtime._
 
 Lets create new "Pound" collider inside `Grid` object. Add `Polygon Collider 2d` and `NavMeshModifier` to it, override its area to "Pound". Now click `Edit Collider` to make desired pound's shape.
 
@@ -109,6 +105,42 @@ In the `Nav Mesh Surface 2d` component, check `Override By Grid` and all tiles w
 
 If we remove the prefab and leave the override option, all tiles will be considered as squares.
 
+## BAKE AT RUNTIME
+
+Often games have procedural world building which requires bake NavMesh at runtime. To achive this call a single method `BuildNavMeshAsync` in`NavMeshSurface2d` component to bake NavMesh at runtime in Unity async manner. This method can be called on `Start()` method.
+
+```C#
+	public NavMeshSurface2d Surface2D;
+
+	void Start()
+	{
+		Surface2D.BuildNavMeshAsync();
+	}
+```
+
+For dynamic worlds to save some CPU utilization we can call `UpdateNavMesh` intead of building NavMesh every frame. Code may looks like:
+
+```C#
+    public NavMeshSurface2d Surface2D;
+
+    void Update()
+    { 
+        Surface2D.UpdateNavMesh(surface.navMeshData);
+    }
+```
+
+But it does not cache collected 2D sources beetween updates, so you might use its internal method with your cacheing mechanism:
+
+```C#
+	NavMeshBuilder.UpdateNavMeshDataAsync(data, GetBuildSettings(), sources, sourcesBounds); 
+```
+ 
+ _*Important note:* Collider's bounds not getting updated to match the transform until 'LateUpdate()' is called. Force the update by calling Physics2D.SyncTransforms() before calling 'BuildNavMesh()' if you baking navmesh at runtime._
+
+_*Important note:* Physics updated only in fixed update, that is running in different time period than regular update. So its is not possible to generate physics in Awake/Start and call 'BuildNavMesh()' before 'LateUpdate()' to bake new geometry at runtime._
+
+More samples can be found in "NavMeshComponents" repository on [GitHub](https://github.com/Unity-Technologies/NavMeshComponents/tree/master/Assets/Examples/Scenes)
+
 ## THE END
 Try out a fully-featured 2D "run-and-chase" game I made to demo NavMesh2d: [[RedHotSweetPepper]](https://github.com/h8man/RedHotSweetPepper).
 
@@ -119,3 +151,4 @@ References:
 2. NavMeshSurface2d - https://github.com/h8man/NavMeshPlus
 3. The Game Demo - https://github.com/h8man/RedHotSweetPepper
 4. Forum to discuss - https://forum.unity.com/threads/2d-navmesh-pathfinding.503596/
+5. NavMeshComponents Runtime - https://github.com/Unity-Technologies/NavMeshComponents/tree/master/Assets/Examples/Scenes
