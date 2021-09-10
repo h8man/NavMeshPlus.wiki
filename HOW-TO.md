@@ -139,7 +139,7 @@ But it does not cache collected 2D sources beetween updates, so you might use it
 
 _*Important note:* Physics updated only in fixed update, that is running in different time period than regular update. So its is not possible to generate physics in Awake/Start and call 'BuildNavMesh()' before 'LateUpdate()' to bake new geometry at runtime._
 
-More samples can be found in "NavMeshComponents" repository on [GitHub](https://github.com/Unity-Technologies/NavMeshComponents/tree/master/Assets/Examples/Scenes)
+More samples can be found in "NavMeshComponents" repository on [GitHub](https://github.com/Unity-Technologies/NavMeshComponents/tree/master/Assets/Examples/Scenes) and `NavMeshBuilder` methods documentation at [Unity](https://docs.unity3d.com/ScriptReference/AI.NavMeshBuilder.UpdateNavMeshDataAsync.html) site
 
 ## THE END
 Try out a fully-featured 2D "run-and-chase" game I made to demo NavMesh2d: [[RedHotSweetPepper]](https://github.com/h8man/RedHotSweetPepper).
