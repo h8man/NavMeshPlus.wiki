@@ -141,6 +141,19 @@ _*Important note:* Physics updated only in fixed update, that is running in diff
 
 More samples can be found in "NavMeshComponents" repository on [GitHub](https://github.com/Unity-Technologies/NavMeshComponents/tree/master/Assets/Examples/Scenes) and `NavMeshBuilder` methods documentation at [Unity](https://docs.unity3d.com/ScriptReference/AI.NavMeshBuilder.UpdateNavMeshDataAsync.html) site
 
+## KNOWN ISSUES
+
+The agent gets stuck while moving on Y axes, or setting agent. Velocity doesn't do anything if x=0_ - it seems to be a bug in NavMeshAgent component. There is no fix available right now, but there are workarounds. The idea of workaround is simple, adjust Agent movement on X so it will not reach zero, setting Agent. Velocity = (0.0001f,5,0) works as expected.
+Here is a snippet for `SetSestination()`:
+```C#
+   void SetDestination(GameObject target)
+    {
+        var agentDrift = 0.0001f; // minimal
+        var driftPos = target.transform.position + (Vector3)(agentDrift * Random.insideUnitCircle);
+        agent.SetDestination(driftPos);
+    }
+```
+
 ## THE END
 Try out a fully-featured 2D "run-and-chase" game I made to demo NavMesh2d: [[RedHotSweetPepper]](https://github.com/h8man/RedHotSweetPepper).
 

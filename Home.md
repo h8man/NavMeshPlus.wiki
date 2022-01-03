@@ -11,6 +11,7 @@ NavMesh building components provide you with ability to create navigation meshes
 * Other Grids   [[here]](https://github.com/h8man/NavMeshPlus/wiki/HOW-TO#other-grids)
 * Override By   [[here]](https://github.com/h8man/NavMeshPlus/wiki/HOW-TO#override-by)
 * Bake At Runtime [[here]](https://github.com/h8man/NavMeshPlus/wiki/HOW-TO#bake-at-runtime)
+* Known Issues [[here]](https://github.com/h8man/NavMeshPlus/wiki/HOW-TO#known-issues)
 ## README
 * Setup   [[here]](https://github.com/h8man/NavMeshPlus#setup)
 * Concept [[here]](https://github.com/h8man/NavMeshPlus#2d-navmesh)
