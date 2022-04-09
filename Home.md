@@ -18,4 +18,4 @@ NavMesh building components provide you with ability to create navigation meshes
 * Demo    [[here]](https://github.com/h8man/RedHotSweetPepper)
 * Discuss [[here]](https://forum.unity.com/threads/2d-navmesh-pathfinding.503596/)
  
- [[images/Grid-01.png]]
+ [[images/BackCover-01.png]]
