@@ -1,8 +1,8 @@
 ### NAVMESH PLUS
 
-** NavMesh Extensions System **
+###### NavMesh Extensions System
 
-** by h8man **
+###### by h8man
 
 ## INTRO
 This short tutorial will focus on achieving the most basic functionality with `NavMeshPlus -  NavMesh Extensions System` for 2D games, by using `NavMeshCollectSources2d` and `NavMeshModifier` extension components.
