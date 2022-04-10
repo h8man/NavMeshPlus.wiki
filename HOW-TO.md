@@ -1,10 +1,11 @@
 ### NAVMESH PLUS
 
-###### NavMesh Extensions System
-###### by h8man
+** NavMesh Extensions System **
+
+** by h8man **
 
 ## INTRO
-This short tutorial will focus on achieving the most basic functionality with `NavMeshPlus -  NavMesh Extensions System` for 2D games, by using `NavMeshCollectSources2d` and `NavMeshModifier`.
+This short tutorial will focus on achieving the most basic functionality with `NavMeshPlus -  NavMesh Extensions System` for 2D games, by using `NavMeshCollectSources2d` and `NavMeshModifier` extension components.
 
 To begin with, Create a new project from Unity's "2D Template". Download NavMeshPlus and copy NavMeshComponents into your Assets folder.
 Now, in your scene, right click and select `Create Empty` from a menu to add an empty `GameObject` into scene's root. Name your new empty `GameObject`, for example as "NavMesh".
@@ -34,7 +35,7 @@ Once this is added to the `Start` method for all of your agents, you are ready f
 
  [[images/NavMesh-03.png]]
 
-_*Important note:* Currently there is no way to define world bound except to introduce explicit world bound `GameObject` with `NavMeshModifier`_
+_**Important note:** Currently there is no way to define world bound except to introduce explicit world bound `GameObject` with `NavMeshModifier`_
 
 ## GEOMETRY OPTIONS
 
@@ -42,23 +43,19 @@ With new API introduced in Unity 2019.3 there is an ability to choose which geom
 
  [[images/Geometry-01.png]]
 
-_*Important note:* By default `Use Geometry` option is set to `Render Meshes`, which mean `NavMeshSurface` use sprite's Mesh to build its navigation surface, so surface will stick to sprite "outline".
+_**Important note:** By default `Use Geometry` option is set to `Render Meshes`, which mean `NavMeshSurface` use sprite's Mesh to build its navigation surface, so surface will stick to sprite "outline".
 The other option available is `Physics Colliders`, this option allows navmesh to build surface form 2D colliders polygons. Options are mutually exclusive._
 
 ## TILED
 With `NavMeshCollectSources2d` you can bake objects that are a part of `Tilemap` system.
 Add a `Tilemap` GameObject to your scene (By right-clicking your Scene hierarchy and choosing the `2D Object` folder, and then `Tilemap` within). It should create a `Grid` object in the root of your scene and child `Tilemap` game object. Add two more `Tilemap`s (for a total of 3) and and name them "Ground", "Walls" and "Pond". 
 
-Import sprites that will be used as a palette. For example, you could just use 3 solid sold-colored sprites: a green color for ground, a black for walls, and blue for the pond. Create a new palette and drag in your imported sprites.
-
-Using the sprites imported into your palette, choose "Ground" as the `Active Tile Map`, and then paint the ground into your seen any way you'd like. In our example, we're using the solid "green" brush.
-
-Next, change `Active Tile Map` in your palette to "Walls". Paint some obstacles. Then select "Pond" and do the same, drawing a body of water. Add `NavMeshModifier` to each of tilemaps and override its areas. Bake the navmesh.
+Using sprites imported into your palette, choose "Ground" as the `Active Tile Map`, and paint the ground in your scene view. Change `Active Tile Map` in your palette to "Walls" to paint some obstacles. Then select "Pond" and do the same, drawing a body of water. As with basics navmesh add `NavMeshModifier` to each of tilemaps, override its areas to walkable and not-walkable respectively. Bake the navmesh.
 
 [[images/Grid-01.png]]
 
  
-## BAKING A MAZE
+## MAZES
 Another common task is not to carve out obstacles, but to navigate through a maze, where our agents can only follow a strict path. To do that, Bake your "NavMesh" with `Default Area` selected to `Not Walkable`, and the `NavMeshModifier` component set to be `Walkable`, and you will get this:
 
  [[images/Grid-02.png]]
@@ -72,20 +69,20 @@ Some games want to use hexagonal, isometric, or diamond-shaped grids. NavMeshPlu
 
 ## OVERRIDE BY
 
-In some cases the sprite can differ from your grid shape, it may have excessive outline where we want clean navigation though the tilemap or sprites in hundred different shapes where it tedious to edit each outline. For that case we can override sprite meshes altogether.
+In some cases the sprite can differ from your grid shape, it may have excessive outline or be concave. When we want clean navigation though the tilemap we need clean to up hundred sprites of different shapes. To streamline tedious editing of each sprites outline we can override sprite mesh altogether.
 
-We have option to override all tiles within a grid with a prefab. First we need to have a mesh that has the form of a tile. For this hexagonal tile example, we'll import a mesh shaped like a hexagon. (Use Blender or any other 3D software)
+First we need to have a mesh that has the shape of a tile. For this hexagonal tile example, we'll import a mesh shaped like a hexagon. (Use Blender or any other 3D software)
 
 Add your hexagon to the scene, rotate it to face the camera and scale it down to match the size of your cells.
-In the `NavMeshCollectSources2d` component, check `Override By Grid` and all tiles will have a shape of used prefab.
+In the `NavMeshCollectSources2d` component, check `Override By Grid` and add prefab. Hit Bake.
 
  [[images/Maze-01.png]]
 
-_*Important Note:* If we remove the prefab and leave the override option active, all tiles will be considered as squares. Which is great for performance._
+_**Important Note:** If we remove the prefab and leave the override option active, all tiles will be considered as squares. Which is great for performance._
 
 ## BAKE AT RUNTIME
 
-Often games have procedural world building which requires bake NavMesh at runtime. To achive this call a single method `BuildNavMeshAsync` in`NavMeshSurface` component to bake NavMesh at runtime in Unity async manner. This method can be called on `Start()` method.
+Often games have procedural world building which requires bake NavMesh at runtime. To achieve this you need to call a single method `BuildNavMeshAsync` in`NavMeshSurface` component to bake NavMesh at runtime in Unity async manner. This method can be called on `Start()` method.
 
 ```C#
 	public NavMeshSurface Surface2D;
@@ -96,7 +93,7 @@ Often games have procedural world building which requires bake NavMesh at runtim
 	}
 ```
 
-For dynamic worlds to save some CPU utilization we can call `UpdateNavMesh` intead of building NavMesh every frame. Code may looks like:
+For dynamic worlds to save some CPU utilization we can call `UpdateNavMesh` instead of building NavMesh every frame. Code may looks like:
 
 ```C#
     public NavMeshSurface Surface2D;
@@ -107,15 +104,19 @@ For dynamic worlds to save some CPU utilization we can call `UpdateNavMesh` inte
     }
 ```
 
-But it does not cache collected 2D sources beetween updates, so you might use its internal method with your cacheing mechanism:
+But it does not cache collected 2D sources between updates, so you might use its internal method with your cacheing mechanism:
 
 ```C#
 	NavMeshBuilder.UpdateNavMeshDataAsync(data, GetBuildSettings(), sources, sourcesBounds); 
 ```
- 
- _*Important note:* Collider's bounds not getting updated to match the transform until 'LateUpdate()' is called. Force the update by calling Physics2D.SyncTransforms() before calling 'BuildNavMesh()' if you baking navmesh at runtime._
 
-_*Important note:* Physics updated only in fixed update, that is running in different time period than regular update. So its is not possible to generate physics in Awake/Start and call 'BuildNavMesh()' before 'LateUpdate()' to bake new geometry at runtime._
+Also to save some CPU cycles consider to use `NavMeshCollectRootSources2d` to specify navmesh root sources explicitly.
+
+ [[images/RunTime-01.png]]
+ 
+ _**Important note:** Collider's bounds not getting updated to match the transform until 'LateUpdate()' is called. Force the update by calling Physics2D.SyncTransforms() before calling 'BuildNavMesh()' if you baking navmesh at runtime._
+
+_**Important note:** Physics updated only in fixed update, that is running in different time period than regular update. So its is not possible to generate physics in Awake/Start and call 'BuildNavMesh()' before 'LateUpdate()' to bake new geometry at runtime._
 
 More samples can be found in "NavMeshComponents" repository on [GitHub](https://github.com/Unity-Technologies/NavMeshComponents/tree/master/Assets/Examples/Scenes) and `NavMeshBuilder` methods documentation at [Unity](https://docs.unity3d.com/ScriptReference/AI.NavMeshBuilder.UpdateNavMeshDataAsync.html) site
 
@@ -133,13 +134,13 @@ Here is a snippet for `SetSestination()`:
 ```
 
 ## THE END
-Try out a fully-featured 2D "run-and-chase" game I made to demo NavMesh2d: [[RedHotSweetPepper]](https://github.com/h8man/RedHotSweetPepper).
+Try out a fully-featured 2D "run-and-chase" game I made to demo NavMesh 2D: [[RedHotSweetPepper]](https://github.com/h8man/RedHotSweetPepper).
 
  [[images/End-01.png]]
 
 References:
 1. NavMeshSurface - https://docs.unity3d.com/Manual/class-NavMeshSurface.html
-2. NavMeshSurface2d - https://github.com/h8man/NavMeshPlus
+2. NavMeshSurface Extensions - https://github.com/h8man/NavMeshPlus
 3. The Game Demo - https://github.com/h8man/RedHotSweetPepper
 4. Forum to discuss - https://forum.unity.com/threads/2d-navmesh-pathfinding.503596/
 5. NavMeshComponents Runtime - https://github.com/Unity-Technologies/NavMeshComponents/tree/master/Assets/Examples/Scenes
