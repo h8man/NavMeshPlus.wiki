@@ -122,8 +122,9 @@ More samples can be found in "NavMeshComponents" repository on [GitHub](https://
 
 ## KNOWN ISSUES
 
-The agent gets stuck while moving on Y axes, or setting agent. Velocity doesn't do anything if x=0_ - it seems to be a bug in NavMeshAgent component. There is no fix available right now, but there are workarounds. The idea of workaround is simple, adjust Agent movement on X so it will not reach zero, setting Agent. Velocity = (0.0001f,5,0) works as expected.
-Here is a snippet for `SetSestination()`:
+The agent gets stuck while moving on Y axes, or setting agent. Velocity doesn't do anything if x=0_ - it seems to be a bug in NavMeshAgent component. There is no fix available right now, but there are workarounds. The idea of workaround is simple, adjust Agent movement on X so its never straight up.
+By default navmesh now have a small tilt 89.98 to make agent work.
+If for some reason its doesnt sove the problem, you need ad a drift. Here is a snippet for `SetSestination()`:
 ```C#
    void SetDestination(GameObject target)
     {
