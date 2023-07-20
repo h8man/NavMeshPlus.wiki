@@ -5,19 +5,19 @@
 ###### by h8man
 
 ## INTRO
-This short tutorial will focus on achieving the most basic functionality with `NavMeshPlus -  NavMesh Extensions System` for 2D games, by using `NavMeshCollectSources2d` and `NavMeshModifier` extension components.
+This short tutorial will focus on achieving the most basic functionality with `NavMeshPlus -  NavMesh Extensions System` for 2D games, by using `NavigationCollectSources2d` and `NavigationModifier` extension components.
 
 To begin with, Create a new project from Unity's "2D Template". Download NavMeshPlus and copy NavMeshComponents into your Assets folder.
 Now, in your scene, right click and select `Create Empty` from a menu to add an empty `GameObject` into scene's root. Name your new empty `GameObject`, for example as "NavMesh".
 
 ## NAV MESH BASICS
 
-Create a new root `GameObject` named "Layout" where we will store our level layout and add child `GameObject` as "GameFloor". Drop any sprite onto  "GameFloor", `SpriteRenderer` component will be automatically added, now add `NavMeshModifier` component to the object to mark it as navmesh source.
-With your "NavMesh" object selected, in the inspector click `Add Component` and choose `NavMeshSurface`. If you hit bake nothing will happen, cause we need to add another component `NavMeshCollectSources2d`, click `Rotate Surface to XY` and then `Bake` to bake walkable plain.
+Create a new root `GameObject` named "Layout" where we will store our level layout and add child `GameObject` as "GameFloor". Drop any sprite onto  "GameFloor", `SpriteRenderer` component will be automatically added, now add `NavigationModifier` component to the object to mark it as Navigation source.
+With your "NavMesh" object selected, in the inspector click `Add Component` and choose `NavigationSurface`. If you hit bake nothing will happen, cause we need to add another component `NavigationCollectSources2d`, click `Rotate Surface to XY` and then `Bake` to bake walkable plain.
 
  [[images/NavMesh-01.png]]
 
- Now add another object to "Layout", call it "Pond", drop new smaller sprite and similarly click `Add Component`, choose a `NavMeshModifier` component. In the `NavMeshModifier` component check `Override Area` and in the `Area Type` field choose `Not Walkable`. Now hit `Bake` again (within the "NavMesh" object). You should see that the "Pond" have been carved out of the navmesh areas.
+ Now add another object to "Layout", call it "Pond", drop new smaller sprite and similarly click `Add Component`, choose a `NavigationModifier` component. In the `NavigationModifier` component check `Override Area` and in the `Area Type` field choose `Not Walkable`. Now hit `Bake` again (within the "NavMesh" object). You should see that the "Pond" have been carved out of the Navigation areas.
 
  [[images/NavMesh-02.png]]
  
@@ -35,32 +35,32 @@ Once this is added to the `Start` method for all of your agents, you are ready f
 
  [[images/NavMesh-03.png]]
 
-_**Important note:** Currently there is no way to define world bound except to introduce explicit world bound `GameObject` with `NavMeshModifier`_
+_**Important note:** Currently there is no way to define world bound except to introduce explicit world bound `GameObject` with `NavigationModifier`_
 
 ## GEOMETRY OPTIONS
 
-With new API introduced in Unity 2019.3 there is an ability to choose which geometry source to use. Place all 2D colliders with `NavMeshModifier` added into "Layout" GameObject as child, change `Use Geometry` option from `Render Meshes` to `Physics Colliders` and hit bake.
+With new API introduced in Unity 2019.3 there is an ability to choose which geometry source to use. Place all 2D colliders with `NavigationModifier` added into "Layout" GameObject as child, change `Use Geometry` option from `Render Meshes` to `Physics Colliders` and hit bake.
 
  [[images/Geometry-01.png]]
 
-_**Important note:** By default `Use Geometry` option is set to `Render Meshes`, which mean `NavMeshSurface` use sprite's Mesh to build its navigation surface, so surface will stick to sprite "outline".
+_**Important note:** By default `Use Geometry` option is set to `Render Meshes`, which mean `NavigationSurface` use sprite's Mesh to build its navigation surface, so surface will stick to sprite "outline".
 The other option available is `Physics Colliders`, this option allows navmesh to build surface form 2D colliders polygons. Options are mutually exclusive._
 
 ## TILED
-With `NavMeshCollectSources2d` you can bake objects that are a part of `Tilemap` system.
+With `NavigationCollectSources2d` you can bake objects that are a part of `Tilemap` system.
 Add a `Tilemap` GameObject to your scene (By right-clicking your Scene hierarchy and choosing the `2D Object` folder, and then `Tilemap` within). It should create a `Grid` object in the root of your scene and child `Tilemap` game object. Add two more `Tilemap`s (for a total of 3) and and name them "Ground", "Walls" and "Pond". 
 
-Using sprites imported into your palette, choose "Ground" as the `Active Tile Map`, and paint the ground in your scene view. Change `Active Tile Map` in your palette to "Walls" to paint some obstacles. Then select "Pond" and do the same, drawing a body of water. As with basics navmesh add `NavMeshModifier` to each of tilemaps, override its areas to walkable and not-walkable respectively. Bake the navmesh.
+Using sprites imported into your palette, choose "Ground" as the `Active Tile Map`, and paint the ground in your scene view. Change `Active Tile Map` in your palette to "Walls" to paint some obstacles. Then select "Pond" and do the same, drawing a body of water. As with basics navmesh add `NavigationModifier` to each of tilemaps, override its areas to walkable and not-walkable respectively. Bake the navmesh.
 
 [[images/Grid-01.png]]
 
  
 ## MAZES
-Another common task is not to carve out obstacles, but to navigate through a maze, where our agents can only follow a strict path. To do that, Bake your "NavMesh" with `Default Area` selected to `Not Walkable`, and the `NavMeshModifier` component set to be `Walkable`, and you will get this:
+Another common task is not to carve out obstacles, but to navigate through a maze, where our agents can only follow a strict path. To do that, Bake your "NavMesh" with `Default Area` selected to `Not Walkable`, and the `NavigationModifier` component set to be `Walkable`, and you will get this:
 
  [[images/Grid-02.png]]
 
-Any sprite within the `Grid` object with a `NavMeshModifier` will be added into Bake process. (Sprite must have a mesh). You can build bridges or barricades, and these objects will be added into your `NavMesh` as static data.
+Any sprite within the `Grid` object with a `NavigationModifier` will be added into Bake process. (Sprite must have a mesh). You can build bridges or barricades, and these objects will be added into your `NavMesh` as static data.
 
 ## OTHER GRIDS
 Some games want to use hexagonal, isometric, or diamond-shaped grids. NavMeshPlus supports baking other types of grid as well, as long as spites share the shape as your grid.
@@ -74,7 +74,7 @@ In some cases the sprite can differ from your grid shape, it may have excessive 
 First we need to have a mesh that has the shape of a tile. For this hexagonal tile example, we'll import a mesh shaped like a hexagon. (Use Blender or any other 3D software)
 
 Add your hexagon to the scene, rotate it to face the camera and scale it down to match the size of your cells.
-In the `NavMeshCollectSources2d` component, check `Override By Grid` and add prefab. Hit Bake.
+In the `NavigationCollectSources2d` component, check `Override By Grid` and add prefab. Hit Bake.
 
  [[images/Maze-01.png]]
 
@@ -82,7 +82,7 @@ _**Important Note:** If we remove the prefab and leave the override option activ
 
 ## BAKE AT RUNTIME
 
-Often games have procedural world building which requires bake NavMesh at runtime. To achieve this you need to call a single method `BuildNavMeshAsync` in`NavMeshSurface` component to bake NavMesh at runtime in Unity async manner. This method can be called on `Start()` method.
+Often games have procedural world building which requires bake NavMesh at runtime. To achieve this you need to call a single method `BuildNavMeshAsync` in`NavigationSurface` component to bake NavMesh at runtime in Unity async manner. This method can be called on `Start()` method.
 
 ```C#
 	public NavMeshSurface Surface2D;
@@ -110,7 +110,7 @@ But it does not cache collected 2D sources between updates, so you might use its
 	NavMeshBuilder.UpdateNavMeshDataAsync(data, GetBuildSettings(), sources, sourcesBounds); 
 ```
 
-Also to save some CPU cycles consider to use `NavMeshCollectRootSources2d` to specify navmesh root sources explicitly.
+Also to save some CPU cycles consider to use `NavigationCollectRootSources2d` to specify navmesh root sources explicitly.
 
  [[images/RunTime-01.png]]
  
@@ -123,13 +123,14 @@ More samples can be found in "NavMeshComponents" repository on [GitHub](https://
 ## KNOWN ISSUES
 
 The agent gets stuck while moving on Y axes, or setting agent. Velocity doesn't do anything if x=0_ - it seems to be a bug in NavMeshAgent component. There is no fix available right now, but there are workarounds. The idea of workaround is simple, adjust Agent movement on X so its never straight up.
-By default navmesh now have a small tilt 89.98 to make agent work.
-If for some reason its doesnt sove the problem, you need ad a drift. Here is a snippet for `SetSestination()`:
+Navmesh can have a small tilt 89.98 to make agent work.
+If for some reason its doesnt sove the problem, you need add a drift. Here is a snippet for `SetSestination()`:
 ```C#
+   satic float agentDrift = 0.0001f; // minimal
    void SetDestination(GameObject target)
-    {
-        var agentDrift = 0.0001f; // minimal
-        var driftPos = target.transform.position + (Vector3)(agentDrift * Random.insideUnitCircle);
+    {   
+		if(Mathf.abs(transform.position.x - target.transform.position.x) < agentDrift)
+        var driftPos = target.transform.position + new Vector3(agentDrift, 0f, 0f);
         agent.SetDestination(driftPos);
     }
 ```
