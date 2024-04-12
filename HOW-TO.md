@@ -43,6 +43,8 @@ With new API introduced in Unity 2019.3 there is an ability to choose which geom
 
  [[images/Geometry-01.png]]
 
+_**Important note:** It is discovered in the [Unity Docs](https://docs.unity3d.com/ScriptReference/Collider2D.CreateMesh.html) for the CreateMesh method that the EdgeCollider2d will create a mesh if it has an edgeRadius set._
+
 _**Important note:** By default `Use Geometry` option is set to `Render Meshes`, which mean `NavigationSurface` use sprite's Mesh to build its navigation surface, so surface will stick to sprite "outline".
 The other option available is `Physics Colliders`, this option allows navmesh to build surface form 2D colliders polygons. Options are mutually exclusive._
 
