@@ -58,7 +58,8 @@ Using sprites imported into your palette, choose "Ground" as the `Active Tile Ma
 
 # TILE MODIFIER
 As each `Tile` represent properties of the world it is possible to assign navigation modifier to each tile in `TileSet`. To do that use `NavigationModifier` and `NavigationModifierTilemap` on asingle `Tilemap` paited form existing tilest. Add new element to the list inside `NavigationModifierTilemap` and chosse tile from assets. Now overide each tile on top of `NavigationModifier`, or leave as it is.
-[[images/TileMod-01.png]]
+
+ [[images/TileMod-01.png]]
 
 Hit bake and get seme result as in chapter above, exept with no layers on a single `TileMap`.
  
