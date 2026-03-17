@@ -1,5 +1,6 @@
 ### NAVMESH PLUS
-
+| ![](images/NavMeshLink%20Icon.png) | ![](images/NavMeshModifierVolume%20Icon.png) | ![](images/NavMeshSurface%20Icon.png) | ![](images/NavMeshLink%20Icon.png) | ![](images/NavMeshModifierVolume%20Icon.png) | ![](images/NavMeshSurface%20Icon.png) |
+|----------------|----------------|----------------|----------------|----------------|----------------|
 ###### NavMesh Extensions System
 
 ###### by h8man
