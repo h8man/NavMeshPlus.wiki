@@ -1,6 +1,6 @@
 # NavMeshPlus
 
-| ![](images/NavMeshLink%20Icon.png) | ![](images/NavMeshModifierVolume%20Icon.png) | ![](images/NavMeshSurface2d%20Icon.png) | ![](images/NavMeshLink%20Icon.png) | ![](images/NavMeshModifierVolume%20Icon.png) | ![](images/NavMeshSurface2d%20Icon.png) |
+| ![](images/NavMeshLink%20Icon.png) | ![](images/NavMeshModifierVolume%20Icon.png) | ![](images/NavMeshSurface%20Icon.png) | ![](images/NavMeshLink%20Icon.png) | ![](images/NavMeshModifierVolume%20Icon.png) | ![](images/NavMeshSurface%20Icon.png) |
 |----------------|----------------|----------------|----------------|----------------|----------------|
 
 NavMesh building components provide you with ability to create navigation meshes that are generated automatically from your Scene geometry, which allows characters to move intelligently around the game world.
