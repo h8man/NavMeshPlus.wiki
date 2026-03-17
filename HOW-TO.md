@@ -130,7 +130,7 @@ More samples can be found in "NavMeshComponents" repository on [GitHub](https://
 
 ## KNOWN ISSUES
 
-The agent gets stuck while moving on Y axes, or setting agent. Velocity doesn't do anything if x=0_ - it seems to be a bug in NavMeshAgent component. There is no fix available right now, but there are workarounds. The idea of workaround is simple, adjust Agent movement on X so its never straight up.
+Prior Unity 6 the agent gets stuck while moving on Y axes, or setting agent. Velocity doesn't do anything if x=0_ - it seems to be a bug in NavMeshAgent component. There is no fix available right now, but there are workarounds. The idea of workaround is simple, adjust Agent movement on X so its never straight up.
 Navmesh can have a small tilt 89.98 to make agent work.
 If for some reason its doesnt sove the problem, you need add a drift. Here is a snippet for `SetDestination()`:
 ```C#
@@ -142,6 +142,11 @@ If for some reason its doesnt sove the problem, you need add a drift. Here is a 
         agent.SetDestination(driftPos);
     }
 ```
+
+If you are using Unity 2022.3+, the official "AI Navigation" package changes how the NavMesh backend works. Many users might find that clicking "Bake" results in an empty NavMesh or the blue visualization (Gizmos) doesn't appear at all, even if `FlagAsInSelectionHierarchy` is fixed.
+
+Create a NavMeshAgent FIRST in Unity 2022.3, as the Navigation Surface might fail to bake or visualize properly if there are no defined "Agent Types" or active Agents in the scene.
+Create a dummy Sprite/GameObject and add a `Nav Mesh Agent` component to it BEFORE you hit the Bake button on your Surface. This ensures the Navigation system initializes the Agent Type settings correctly.
 
 ## THE END
 Try out a fully-featured 2D "run-and-chase" game I made to demo NavMesh 2D: [[RedHotSweetPepper]](https://github.com/h8man/RedHotSweetPepper).
